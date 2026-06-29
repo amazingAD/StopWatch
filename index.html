@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CHRONOS - Luxury Skeuomorphic Chronograph</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-window">
+        <header class="app-header">
+            <span class="brand-title">CHRONOS</span>
+            <div class="header-controls">
+                <button class="header-btn illumination-btn">🔆</button>
+                <span class="premium-badge">CANVA PRO</span>
+            </div>
+        </header>
+
+        <main class="luxury-container">
+            
+            <div class="watch-case">
+                <div class="sapphire-glass"></div>
+                <div class="ticks-container" id="ticksContainer"></div>
+                
+                <div class="bezel-jewels">
+                    <span class="jewel j-60">💎</span><span class="jewel j-5"></span><span class="jewel j-10"></span>
+                    <span class="jewel j-15">💎</span><span class="jewel j-20"></span><span class="jewel j-25"></span>
+                    <span class="jewel j-30">💎</span><span class="jewel j-35"></span><span class="jewel j-40"></span>
+                    <span class="jewel j-45">💎</span><span class="jewel j-50"></span><span class="jewel j-55"></span>
+                </div>
+
+                <div class="dial-numbers">
+                    <span class="num num-60">60</span><span class="num num-5">5</span><span class="num num-10">10</span>
+                    <span class="num num-15">15</span><span class="num num-20">20</span><span class="num num-25">25</span>
+                    <span class="num num-30">30</span><span class="num num-35">35</span><span class="num num-40">40</span>
+                    <span class="num num-45">45</span><span class="num num-50">50</span><span class="num num-55">55</span>
+                </div>
+
+                <div class="guilloche-center"></div>
+
+                <div class="sub-dial">
+                    <div class="sub-num sub-30">30</div>
+                    <div class="sub-num sub-15">15</div>
+                    <div class="sub-hand" id="subHand"></div>
+                    <div class="sub-center"></div>
+                </div>
+
+                <div class="digital-plaque">
+                    <div class="digital-time" id="digitalTime">00:00.00</div>
+                    <div class="precision-text">PRECISION</div>
+                </div>
+
+                <div class="hand-wrapper main-hand-wrap" id="mainHandWrap">
+                    <div class="luxury-hand chrono-hand"></div>
+                </div>
+                <div class="hand-wrapper hour-hand-wrap" id="hourHandWrap">
+                    <div class="luxury-hand hour-hand"></div>
+                </div>
+                <div class="hand-wrapper minute-hand-wrap" id="minuteHandWrap">
+                    <div class="luxury-hand minute-hand"></div>
+                </div>
+                <div class="crown-cap"></div>
+            </div>
+
+            <div class="pushers-row">
+                <div class="pusher-group">
+                    <button id="lapBtn" class="orb-btn glass-blue" disabled>
+                        <svg viewBox="0 0 24 24"><path d="M12 2c5.52 0 10 4.48 10 10s-4.48 10-10 10S2 17.52 2 12 6.48 2 12 2zm0 2c-4.42 0-8 3.58-8 8s3.58 8 8 8 8-3.58 8-8-3.58-8-8-8zm1 5h-2v4H8v2h5V9z"/></svg>
+                    </button>
+                    <label>LAP</label>
+                </div>
+                <div class="pusher-group">
+                    <button id="startPauseBtn" class="orb-btn glass-center-play">
+                        <div class="play-triangle" id="playIcon"></div>
+                    </button>
+                </div>
+                <div class="pusher-group">
+                    <button id="resetBtn" class="orb-btn glass-blue">
+                        <svg viewBox="0 0 24 24"><path d="M12 6v3l4-4-4-4v3c-4.42 0-8 3.58-8 8 0 1.57.46 3.03 1.24 4.26l1.46-1.46C6.27 13.91 6 13 6 12c0-3.31 2.69-6 6-6zm6.76 1.74l-1.46 1.46C17.73 10.09 18 11 18 12c0 3.31-2.69 6-6 6v-3l-4 4 4 4v-3c4.42 0 8-3.58 8-8 0-1.57-.46-3.03-1.24-4.26z"/></svg>
+                    </button>
+                    <label>RESET</label>
+                </div>
+            </div>
+
+            <div class="dashboard-mesh-footer">
+                <div class="dashboard-top-bar">
+                    <div class="finish-selector">
+                        <span>DIAL FINISH: CUSTOMIZE</span>
+                        <div class="jewel-picker">
+                            <span class="jewel-dot blue active" data-color="#3b82f6"></span>
+                            <span class="jewel-dot green" data-color="#10b981"></span>
+                            <span class="jewel-dot ruby" data-color="#ef4444"></span>
+                            <span class="jewel-dot amber" data-color="#f59e0b"></span>
+                        </div>
+                    </div>
+                    <div class="lap-counter-pill" id="lapCounter">0 LAPS</div>
+                </div>
+
+                <div class="grid-layout-holder">
+                    <div class="task-matrix">
+                        <div class="matrix-cell gold-border">Task-02</div>
+                        <div class="matrix-cell gold-border">Stopwatch</div>
+                        <div class="matrix-cell gold-border">web Application</div>
+                    </div>
+
+                    <div class="laps-table-view">
+                        <div class="empty-table-prompt" id="noSplitsMessage">Ready to record intervals</div>
+                        <table class="splits-table hidden" id="splitsTable">
+                            <tbody id="splitsBody"></tbody>
+                        </table>
+                    </div>
+
+                    <aside class="project-guide-card">
+                        <header class="guide-header">
+                            <span>PROJECT GUIDE</span>
+                            <span>▲</span>
+                        </header>
+                        <p class="guide-content">
+                            To build a stopwatch web application, you can use HTML, CSS, and JavaScript. HTML is used to structure the elements of the application. By implementing functions for starting, pausing, and resetting the stopwatch, as well as tracking and displaying lap times, users can accurately measure and record time intervals.
+                        </p>
+                    </aside>
+                </div>
+            </div>
+        </main>
+
+      
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

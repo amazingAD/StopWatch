@@ -1,0 +1,228 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Courier+Prime:wght@700&family=Inter:wght@400;500;600&display=swap');
+
+:root {
+    --accent-glow: #3b82f6;
+    --gold-trim: #bda06d;
+    --dark-case: #141419;
+    --serif-font: 'Cinzel', Georgia, serif;
+    --mono-font: 'Courier Prime', monospace;
+    --sans-font: 'Inter', sans-serif;
+}
+
+body {
+    background-color: #0c0d0f;
+    color: #e2e8f0;
+    font-family: var(--sans-font);
+    margin: 0; padding: 0;
+    display: flex; justify-content: center; align-items: center;
+    min-height: 100vh;
+}
+
+/* Master Skeuomorphic Frame Panel Container */
+.app-window {
+    width: 1000px;
+    height: 820px;
+    background: radial-gradient(circle at center, #232529 0%, #111215 100%);
+    border-radius: 28px;
+    box-shadow: 0 40px 90px rgba(0,0,0,0.8), inset 0 2px 4px rgba(255,255,255,0.1);
+    border: 4px solid #32353b;
+    display: flex; flex-direction: column; overflow: hidden; position: relative;
+}
+
+/* Canvas UI Headers */
+.app-header {
+    height: 50px; display: flex; justify-content: space-between; align-items: center; padding: 0 2rem;
+    border-bottom: 1px solid rgba(255,255,255,0.03); background: rgba(0,0,0,0.2);
+}
+.brand-title { font-family: var(--serif-font); font-size: 1.1rem; letter-spacing: 4px; color: #a3a3a3; }
+.header-controls { display: flex; align-items: center; gap: 1.5rem; }
+.illumination-btn { background: none; border: none; font-size: 1.1rem; cursor: pointer; filter: grayscale(1); opacity: 0.6; }
+.premium-badge { background: #2e2f36; border: 1px solid #444652; font-size: 0.65rem; padding: 4px 12px; border-radius: 20px; letter-spacing: 1px; }
+
+.luxury-container {
+    flex: 1; display: flex; flex-direction: column; align-items: center; padding-top: 1.5rem; position: relative;
+}
+
+/* Luxury 3D Watch Architecture */
+.watch-case {
+    position: relative; width: 330px; height: 330px; border-radius: 50%;
+    background: conic-gradient(#555 0deg, #111 60deg, #aaa 120deg, #222 180deg, #fff 240deg, #333 300deg, #555 360deg);
+    box-shadow: 0 25px 60px rgba(0,0,0,0.9), inset 0 0 20px rgba(0,0,0,0.8);
+    border: 2px solid #444; display: flex; justify-content: center; align-items: center;
+}
+
+.watch-case::before {
+    content: ''; position: absolute; top: 10px; left: 10px; right: 10px; bottom: 10px;
+    border-radius: 50%; background: radial-gradient(circle, #25262c 0%, #0d0e12 100%);
+    box-shadow: inset 0 0 25px rgba(0,0,0,0.9); border: 3px solid #1a1b20; z-index: 1;
+}
+
+/* Sapphire Crystal Sheen Cover Effect */
+.sapphire-glass {
+    position: absolute; width: 100%; height: 100%; border-radius: 50%;
+    background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0) 40%, rgba(59,130,246,0.04) 60%, rgba(255,255,255,0.08) 100%);
+    z-index: 10; pointer-events: none; border-radius: 50%;
+}
+
+.guilloche-center {
+    position: absolute; width: 170px; height: 170px; border-radius: 50%;
+    background: radial-gradient(circle, #16171c 10%, transparent 11%), radial-gradient(circle at 50% 50%, #000 0%, transparent 100%);
+    background-size: 6px 6px; opacity: 0.25; z-index: 2; pointer-events: none;
+}
+
+/* Dial Layout Positions */
+.ticks-container { position: absolute; width: 90%; height: 90%; z-index: 2; }
+.tick { position: absolute; width: 1px; height: 5px; background: rgba(255,255,255,0.15); left: 50%; transform-origin: bottom center; }
+.tick.major { width: 2px; height: 10px; background: rgba(255,255,255,0.5); }
+
+.dial-numbers { position: absolute; width: 85%; height: 85%; z-index: 2; font-family: var(--serif-font); color: #dedede; font-size: 1.1rem; }
+.num { position: absolute; width: 24px; height: 24px; text-align: center; line-height: 24px; font-weight: 500; }
+.num-60 { top: 4px; left: calc(50% - 12px); } .num-5 { top: 20px; left: calc(73% - 12px); } .num-10 { top: 62px; left: calc(89% - 12px); }
+.num-15 { top: 120px; right: 4px; } .num-20 { bottom: 62px; left: calc(89% - 12px); } .num-25 { bottom: 20px; left: calc(73% - 12px); }
+.num-30 { bottom: 4px; left: calc(50% - 12px); } .num-35 { bottom: 20px; left: calc(27% - 12px); } .num-40 { bottom: 62px; left: calc(11% - 12px); }
+.num-45 { top: 120px; left: 4px; } .num-50 { top: 62px; left: calc(11% - 12px); } .num-55 { top: 20px; left: calc(27% - 12px); }
+
+/* Gem Bezel Marking Rows */
+.bezel-jewels { position: absolute; width: 93%; height: 93%; z-index: 2; }
+.jewel { position: absolute; font-size: 0.45rem; width: 10px; text-align: center; }
+.j-60 { top: 2px; left: calc(50% - 5px); } .j-15 { top: calc(50% - 5px); right: 2px; }
+.j-30 { bottom: 2px; left: calc(50% - 5px); } .j-45 { top: calc(50% - 5px); left: 2px; }
+
+/* Sub-Dial Details */
+.sub-dial {
+    position: absolute; top: 55px; left: calc(50% - 30px); width: 60px; height: 60px;
+    border-radius: 50%; border: 1px solid rgba(56,189,248,0.25); z-index: 2;
+    background: radial-gradient(circle, rgba(0,0,0,0.5), transparent);
+}
+.sub-num { position: absolute; font-family: var(--serif-font); font-size: 0.6rem; width: 12px; color: #888; }
+.sub-30 { top: 2px; left: calc(50% - 6px); } .sub-15 { bottom: 2px; left: calc(50% - 6px); }
+.sub-hand { position: absolute; width: 1px; height: 24px; background: #fff; left: 50%; bottom: 50%; transform-origin: bottom center; transform: rotate(0deg); }
+.sub-center { position: absolute; top: calc(50% - 2px); left: calc(50% - 2px); width: 4px; height: 4px; border-radius: 50%; background: #fff; }
+
+/* Digital Display Center Shield */
+.digital-plaque { position: absolute; bottom: 75px; width: 100%; text-align: center; z-index: 3; }
+.digital-time { font-family: var(--mono-font); font-size: 1.4rem; font-weight: 700; color: #fff; text-shadow: 0 0 10px rgba(255,255,255,0.2); }
+.precision-text { font-family: var(--serif-font); font-size: 0.5rem; letter-spacing: 3px; color: #555660; margin-top: 2px; font-weight: bold; }
+
+/* 3D Dynamic Faceted Watch Hands Setup */
+.hand-wrapper { position: absolute; width: 100%; height: 100%; top: 0; left: 0; z-index: 4; pointer-events: none; }
+.luxury-hand { position: absolute; left: 50%; bottom: 50%; transform: translateX(-50%); transform-origin: bottom center; }
+
+/* Chrono Split Second Hand Filter Design */
+.chrono-hand {
+    width: 2px; height: 125px; background: var(--accent-glow);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.5); transition: background-color 0.3s;
+}
+/* Main Faceted Hour/Minute Hands */
+.hour-hand {
+    width: 6px; height: 75px; 
+    background: linear-gradient(90deg, #ddd 50%, #aaa 50%);
+    clip-path: polygon(50% 0%, 100% 20%, 100% 100%, 0 100%, 0% 20%);
+}
+.minute-hand {
+    width: 4px; height: 110px;
+    background: linear-gradient(90deg, #fff 50%, #ccc 50%);
+    clip-path: polygon(50% 0%, 100% 15%, 100% 100%, 0 100%, 0% 15%);
+}
+.crown-cap { position: absolute; width: 12px; height: 12px; border-radius: 50%; background: radial-gradient(circle, #fff, #555); z-index: 6; box-shadow: 0 2px 4px rgba(0,0,0,0.4); }
+
+/* Jewel-encrusted Skeuomorphic Pushers Buttons */
+.pushers-row { display: flex; gap: 2rem; margin: 1.5rem 0; z-index: 2; align-items: center; }
+.pusher-group { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.pusher-group label { font-size: 0.55rem; letter-spacing: 2px; color: #777; font-weight: bold; }
+
+.orb-btn {
+    border: none; outline: none; cursor: pointer; display: flex; align-items: center; justify-content: center; position: relative;
+}
+.glass-blue {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #2a354d 0%, #0a0e17 70%);
+    border: 2px solid #2d313d; box-shadow: 0 8px 20px rgba(0,0,0,0.6), inset 0 2px 5px rgba(255,255,255,0.1);
+    color: #556080;
+}
+.glass-blue svg { width: 16px; height: 16px; fill: currentColor; }
+.glass-blue:not(:disabled):active { transform: scale(0.96); background: #07090e; }
+.glass-blue:disabled { opacity: 0.2; cursor: not-allowed; }
+
+.glass-center-play {
+    width: 58px; height: 58px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #465880 0%, #111827 70%);
+    border: 3px solid #474f63; box-shadow: 0 10px 25px rgba(0,0,0,0.7), 0 0 15px rgba(59,130,246,0.2);
+    color: #bda06d;
+}
+.play-triangle {
+    width: 0; height: 0; border-top: 8px solid transparent; border-bottom: 8px solid transparent;
+    border-left: 14px solid currentColor; margin-left: 4px;
+}
+.pause-bars {
+    width: 12px; height: 14px; border-left: 4px solid currentColor; border-right: 4px solid currentColor;
+}
+
+/* Lower Section Metallic Ring Textured Background Grid Mesh */
+.dashboard-mesh-footer {
+    width: 100%; background-color: #0a0b0d; padding: 1.5rem 2rem; box-sizing: border-box;
+    border-top: 2px solid #1a1c22; position: relative; flex: 1;
+    /* Luxury Repeating Interlocking Metallic Rings Texturing Pattern Background */
+    background-image: 
+        radial-gradient(circle at 50% 50%, transparent 45%, #18191f 46%, #1c1d24 50%, transparent 51%),
+        radial-gradient(circle at 0% 0%, transparent 45%, #18191f 46%, #1c1d24 50%, transparent 51%);
+    background-size: 32px 32px;
+}
+
+.dashboard-top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.finish-selector { display: flex; align-items: center; gap: 12px; font-size: 0.65rem; color: #64748b; font-weight: 600; letter-spacing: 1px; }
+.jewel-picker { display: flex; gap: 8px; }
+.jewel-dot { width: 14px; height: 14px; border-radius: 50%; cursor: pointer; border: 1.5px solid #000; box-shadow: inset 0 2px 4px rgba(0,0,0,0.4); }
+.jewel-dot.active { border-color: #fff; transform: scale(1.1); box-shadow: 0 0 8px var(--accent-glow); }
+
+.blue { background: #3b82f6; } .green { background: #10b981; } .ruby { background: #ef4444; } .amber { background: #f59e0b; }
+.lap-counter-pill { background: #14161d; border: 1px solid #232733; font-size: 0.65rem; color: #828ba2; padding: 4px 14px; border-radius: 12px; font-weight: 600; }
+
+/* Grid Dashboard Columns Flex Container Layout */
+.grid-layout-holder { display: flex; gap: 1rem; height: calc(100% - 35px); }
+
+/* Left Pillar Side Panels: Gold Trimmed Task Blocks */
+.task-matrix { display: flex; flex-direction: column; gap: 8px; width: 220px; }
+.matrix-cell {
+    background: linear-gradient(145deg, #16181f, #0d0e12);
+    padding: 0.85rem 1rem; border-radius: 8px; font-size: 0.8rem; font-weight: 500;
+    color: #e2e8f0; border-left: 3px solid var(--gold-trim);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+}
+
+/* Center Pillar Side Panels: Dynamic Render Table UI List */
+.laps-table-view {
+    flex: 1; background: rgba(0,0,0,0.4); border: 1px solid #1a1c24; border-radius: 10px;
+    max-height: 150px; overflow-y: auto; display: flex; flex-direction: column;
+}
+.empty-table-prompt { margin: auto; font-size: 0.8rem; color: #414554; letter-spacing: 0.5px; }
+
+.splits-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+.splits-table tr { border-bottom: 1px solid #14161d; }
+.splits-table tr:last-child { border-bottom: none; }
+.splits-table td { padding: 0.7rem 1rem; }
+.splits-table td:first-child { color: #55596b; font-weight: 600; }
+.splits-table td:nth-child(2) { text-align: center; font-family: var(--mono-font); font-weight: 700; color: #fff; }
+.splits-table td:last-child { text-align: right; font-family: var(--mono-font); color: #55596b; font-size: 0.75rem; }
+
+/* Statistics Color Variations */
+.splits-table tr.fastest td:nth-child(2) { color: #10b981; }
+.splits-table tr.slowest td:nth-child(2) { color: #ef4444; }
+
+/* Right Pillar Side Panels: Contextual Instruction Cards Description */
+.project-guide-card {
+    width: 250px; background: #0e1014; border: 1px solid #1c1f26; border-radius: 10px;
+    padding: 1rem; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px;
+}
+.guide-header { display: flex; justify-content: space-between; font-size: 0.7rem; color: #64748b; font-weight: bold; letter-spacing: 1px; }
+.guide-content { font-size: 0.7rem; color: #64748b; line-height: 1.5; margin: 0; text-align: justify; }
+
+.hidden { display: none !important; }
+
+/* Base Flat Navbar Layout */
+.app-nav {
+    height: 55px; background-color: #08090b; border-top: 1px solid #161820; display: flex; justify-content: space-around; align-items: center;
+}
+.nav-tab { background: none; border: none; color: #464a59; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 0.6rem; cursor: pointer; }
+.nav-tab.active { color: #fff; font-weight: 500; }
+.tab-icon { font-size: 1rem; }
